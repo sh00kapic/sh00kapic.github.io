@@ -10,6 +10,11 @@ export default function Writeups() {
   const disclosure = useRef<HTMLDetailsElement>(null)
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set())
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
+  const entries = posts.map(({ id, date, translations, fallback }) => ({
+    id,
+    date,
+    translation: translations[locale] ?? fallback,
+  }))
 
   useEffect(() => {
     const openFromHash = () => {
@@ -42,32 +47,32 @@ export default function Writeups() {
           <span className="writeups-title">{headings.writeups.title}</span>
         </h2>
       </summary>
-      {posts.length === 0 ? (
+      {entries.length === 0 ? (
         <p className="writeups-empty">{writeups.empty}</p>
       ) : (
         <ul className="writeups-list" role="list">
-          {posts.map((post) => (
-            <li key={post.id}>
+          {entries.map(({ id, date, translation }) => (
+            <li key={id}>
               <details
-                id={post.id}
+                id={id}
                 className="writeup"
                 onToggle={(event) => {
                   if (event.currentTarget.open) {
-                    setOpened((previous) => previous.has(post.id) ? previous : new Set([...previous, post.id]))
+                    setOpened((previous) => previous.has(id) ? previous : new Set([...previous, id]))
                   }
                 }}
               >
                 <summary>
                   <h3>
-                    <span>{post.title}</span>
-                    <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+                    <span lang={translation.locale}>{translation.title}</span>
+                    <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
                   </h3>
                 </summary>
-                <div className="writeup-prose">
-                  <a className="writeup-permalink" href={`#${post.id}`}>{writeups.permalink}</a>
-                  {opened.has(post.id) && (
-                    <Suspense fallback={<p role="status">{writeups.loading}</p>}>
-                      <WriteupMarkdown id={post.id}>{post.markdown}</WriteupMarkdown>
+                <div className="writeup-prose" lang={translation.locale}>
+                  <a className="writeup-permalink" href={`#${id}`} lang={locale}>{writeups.permalink}</a>
+                  {opened.has(id) && (
+                    <Suspense fallback={<p role="status" lang={locale}>{writeups.loading}</p>}>
+                      <WriteupMarkdown id={id}>{translation.markdown}</WriteupMarkdown>
                     </Suspense>
                   )}
                 </div>

@@ -15,7 +15,7 @@ const en: Content = {
 
   ui: {
     seeWork: 'See the work',
-    downloadCv: 'Download CV',
+    downloadCv: 'Download my resume',
     copy: 'Copy',
     copied: 'Copied',
     cvLabel: 'CV',

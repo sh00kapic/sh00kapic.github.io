@@ -1469,10 +1469,6 @@ a {
   margin-top: clamp(24px, 4vw, 44px);
 }
 
-#writeups + .section {
-  border-top: 0;
-}
-
 .writeup {
   scroll-margin-top: 76px;
 }
