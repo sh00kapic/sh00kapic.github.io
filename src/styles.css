@@ -1563,6 +1563,32 @@ a {
   height: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .writeup summary::before {
+    transition: transform 160ms var(--ease);
+  }
+
+  .writeup summary h3 {
+    transition: color 160ms var(--ease);
+  }
+
+  .writeup[open] .writeup-prose {
+    animation: writeup-reveal 220ms var(--ease) both;
+  }
+
+  @keyframes writeup-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 /* ---------------------------------------------------------- responsive -- */
 
 @media (max-width: 1024px) {
