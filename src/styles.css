@@ -1448,12 +1448,15 @@ a {
   padding: 8px 0 8px 18px;
 }
 
-.writeups-list {
-  border-top: 1px solid var(--line);
+#writeups .section-rule {
+  display: none;
+}
+
+#writeups + .section {
+  border-top: 0;
 }
 
 .writeup {
-  border-bottom: 1px solid var(--line);
   scroll-margin-top: 76px;
 }
 

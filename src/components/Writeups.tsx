@@ -32,7 +32,7 @@ export default function Writeups() {
       {posts.length === 0 ? (
         <p className="writeups-empty">{writeups.empty}</p>
       ) : (
-        <ul className="writeups-list" role="list">
+        <ul role="list">
           {posts.map((post) => (
             <li key={post.id}>
               <details
