@@ -60,6 +60,7 @@ const fr: Content = {
     { id: 'experience', label: 'Expérience' },
     { id: 'stack', label: 'Stack' },
     { id: 'security', label: 'Sécurité' },
+    { id: 'writeups', label: 'Write-ups CTF' },
     { id: 'about', label: 'À propos' },
     { id: 'contact', label: 'Contact' },
   ],
@@ -70,8 +71,15 @@ const fr: Content = {
     experience: { label: 'Expérience', title: 'Un an à livrer en production' },
     stack: { label: 'Stack', title: 'Ce que j’utilise au quotidien' },
     security: { label: 'Sécurité', title: 'Le versant sécurité offensive' },
+    writeups: { label: 'Capture the Flag', title: 'Write-ups CTF' },
     about: { label: 'À propos', title: 'D’où tout cela vient' },
     contact: { label: 'Contact', title: 'Dites-moi ce que vous construisez.' },
+  },
+
+  writeups: {
+    empty: 'Aucun write-up publié pour le moment.',
+    permalink: 'Lien permanent',
+    loading: 'Chargement du write-up…',
   },
 
   featured: [

@@ -65,7 +65,7 @@ export type Content = {
   stats: { value: string; label: string }[]
   marquee: string[]
   nav: { id: string; label: string }[]
-  headings: Record<'work' | 'elsewhere' | 'experience' | 'stack' | 'security' | 'about' | 'contact', { label: string; title: string }>
+  headings: Record<'work' | 'elsewhere' | 'experience' | 'stack' | 'security' | 'writeups' | 'about' | 'contact', { label: string; title: string }>
   featured: Project[]
   sideProjects: SideProject[]
   experience: Role[]
@@ -79,6 +79,7 @@ export type Content = {
     hallTitle: string
     hall: Trophy[]
   }
+  writeups: { empty: string; permalink: string; loading: string }
   education: { school: string; detail: string; period: string }[]
   highlights: { year: string; label: string }[]
   about: { paragraphs: string[]; educationTitle: string; recognitionTitle: string; languagesLabel: string; languagesValue: string; basedLabel: string }

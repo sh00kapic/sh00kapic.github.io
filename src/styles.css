@@ -1441,6 +1441,128 @@ a {
   }
 }
 
+/* ----------------------------------------------------------- write-ups -- */
+
+.writeups-empty {
+  border-left: 2px solid var(--signal);
+  padding: 8px 0 8px 18px;
+}
+
+.writeups-list {
+  border-top: 1px solid var(--line);
+}
+
+.writeup {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 76px;
+}
+
+.writeup summary {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 20px 4px;
+  cursor: pointer;
+}
+
+.writeup summary::-webkit-details-marker {
+  display: none;
+}
+
+.writeup summary::before {
+  content: '';
+  flex: 0 0 8px;
+  height: 8px;
+  border-right: 2px solid var(--signal);
+  border-bottom: 2px solid var(--signal);
+  transform: rotate(-45deg);
+}
+
+.writeup[open] summary::before {
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.writeup summary h3 {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.writeup summary:hover h3 {
+  color: var(--signal);
+}
+
+.writeup time,
+.writeup-permalink {
+  color: var(--fg-soft);
+  font: 400 12px/1.5 var(--mono);
+}
+
+.writeup-prose {
+  max-width: 76ch;
+  padding: 0 4px 28px clamp(4px, 3vw, 26px);
+  overflow-wrap: anywhere;
+}
+
+.writeup-prose > * + * {
+  margin-top: 0.9em;
+}
+
+.writeup-prose :is(h4, h5, h6) {
+  margin: 1.5em 0 0.4em;
+  font-family: var(--display);
+  color: var(--fg);
+}
+
+.writeup-prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.writeup-prose ul {
+  list-style: disc outside;
+  padding-inline-start: 1.5em;
+}
+
+.writeup-prose ol {
+  list-style: decimal outside;
+  padding-inline-start: 1.5em;
+}
+
+.writeup-prose :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.writeup-prose :is(pre, blockquote) {
+  margin-inline: 0;
+  padding: 12px 16px;
+  border-left: 2px solid var(--line);
+  background: var(--raised);
+}
+
+.writeup-prose code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+.writeup-prose td,
+.writeup-prose th {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.writeup-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* ---------------------------------------------------------- responsive -- */
 
 @media (max-width: 1024px) {
