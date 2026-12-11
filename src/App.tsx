@@ -9,6 +9,7 @@ import ProjectGrid from './components/ProjectGrid.tsx'
 import ScrollProgress from './components/ScrollProgress.tsx'
 import Security from './components/Security.tsx'
 import Stack from './components/Stack.tsx'
+import Writeups from './components/Writeups.tsx'
 import { useContent } from './components/useContent.ts'
 
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
           <Experience />
           <Stack />
           <Security />
+          <Writeups />
           <About />
           <Footer />
         </div>

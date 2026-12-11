@@ -15,7 +15,7 @@ const fr: Content = {
 
   ui: {
     seeWork: 'Voir les projets',
-    downloadCv: 'Télécharger le CV',
+    downloadCv: 'Télécharger mon CV',
     copy: 'Copier',
     copied: 'Copié',
     cvLabel: 'CV',
@@ -60,6 +60,7 @@ const fr: Content = {
     { id: 'experience', label: 'Expérience' },
     { id: 'stack', label: 'Stack' },
     { id: 'security', label: 'Sécurité' },
+    { id: 'writeups', label: 'Write-ups CTF' },
     { id: 'about', label: 'À propos' },
     { id: 'contact', label: 'Contact' },
   ],
@@ -70,8 +71,15 @@ const fr: Content = {
     experience: { label: 'Expérience', title: 'Un an à livrer en production' },
     stack: { label: 'Stack', title: 'Ce que j’utilise au quotidien' },
     security: { label: 'Sécurité', title: 'Le versant sécurité offensive' },
+    writeups: { label: 'Capture the Flag', title: 'Write-ups CTF' },
     about: { label: 'À propos', title: 'D’où tout cela vient' },
     contact: { label: 'Contact', title: 'Dites-moi ce que vous construisez.' },
+  },
+
+  writeups: {
+    empty: 'Aucun write-up publié pour le moment.',
+    permalink: 'Lien permanent',
+    loading: 'Chargement du write-up…',
   },
 
   featured: [
@@ -105,8 +113,8 @@ const fr: Content = {
       description: `Un éditeur de PDF qui fonctionne entièrement dans le navigateur. Ouvrez un document, modifiez-le et annotez-le, puis déportez l’étape de signature sur un téléphone en scannant un QR code — les deux appareils s’appairent en pair-à-pair, si bien que le fichier ne quitte jamais le navigateur où il a été ouvert.`,
       tech: ['Next.js 16', 'React 19', 'TypeScript', 'pdf-lib', 'PDF.js', 'PeerJS'],
       links: [
-        { label: 'Ouvrir l’application', url: 'https://shookapic.github.io/MyEditor/' },
-        { label: 'Code source', url: 'https://github.com/shookapic/MyEditor' },
+        { label: 'Ouvrir l’application', url: 'https://sh00kapic.github.io/MyEditor/' },
+        { label: 'Code source', url: 'https://github.com/sh00kapic/MyEditor' },
       ],
     },
     {

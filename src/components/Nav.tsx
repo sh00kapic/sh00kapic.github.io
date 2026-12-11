@@ -47,6 +47,11 @@ export default function Nav() {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                onClick={(event) => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                  const target = document.getElementById(item.id)
+                  if (target instanceof HTMLDetailsElement) target.open = true
+                }}
                 className={active === item.id ? 'is-active' : undefined}
                 aria-current={active === item.id ? 'true' : undefined}
               >

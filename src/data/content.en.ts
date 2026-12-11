@@ -15,7 +15,7 @@ const en: Content = {
 
   ui: {
     seeWork: 'See the work',
-    downloadCv: 'Download CV',
+    downloadCv: 'Download my resume',
     copy: 'Copy',
     copied: 'Copied',
     cvLabel: 'CV',
@@ -60,6 +60,7 @@ const en: Content = {
     { id: 'experience', label: 'Experience' },
     { id: 'stack', label: 'Stack' },
     { id: 'security', label: 'Security' },
+    { id: 'writeups', label: 'CTF write-ups' },
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
   ],
@@ -70,8 +71,15 @@ const en: Content = {
     experience: { label: 'Experience', title: 'A year of shipping in production' },
     stack: { label: 'Stack', title: 'What I reach for' },
     security: { label: 'Security', title: 'The offensive-security side' },
+    writeups: { label: 'Capture the Flag', title: 'CTF write-ups' },
     about: { label: 'About', title: 'Where this comes from' },
     contact: { label: 'Contact', title: 'Tell me what you are building.' },
+  },
+
+  writeups: {
+    empty: 'No write-ups published yet.',
+    permalink: 'Permalink',
+    loading: 'Loading write-up…',
   },
 
   featured: [
@@ -105,8 +113,8 @@ const en: Content = {
       description: `A PDF editor that runs entirely in the browser. Open a document, edit and annotate it, then hand the signature step off to a phone by scanning a QR code — the two devices pair peer-to-peer, so the file never leaves the browser it was opened in.`,
       tech: ['Next.js 16', 'React 19', 'TypeScript', 'pdf-lib', 'PDF.js', 'PeerJS'],
       links: [
-        { label: 'Open the app', url: 'https://shookapic.github.io/MyEditor/' },
-        { label: 'Source', url: 'https://github.com/shookapic/MyEditor' },
+        { label: 'Open the app', url: 'https://sh00kapic.github.io/MyEditor/' },
+        { label: 'Source', url: 'https://github.com/sh00kapic/MyEditor' },
       ],
     },
     {
