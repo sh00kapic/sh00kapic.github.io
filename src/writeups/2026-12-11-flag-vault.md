@@ -4,7 +4,16 @@ J’ai terminé **Flag Vault**, une room TryHackMe consacrée aux débordements 
 
 ## Où se trouve la faille ?
 
-Dans `login()`, `username` et `password` sont deux tableaux locaux de 100 octets, initialisés à vide. La saisie du mot de passe est commentée. La seule lecture active passe par `gets(username)`, qui lit jusqu’au saut de ligne sans connaître la taille du tableau. Avec une chaîne C, les 100 octets doivent contenir à la fois le texte et son octet nul final.
+Voici les lignes de `login()` qui lisent le nom d’utilisateur dans le code du challenge.
+
+```c
+char username[100] = "";
+
+printf("Username: ");
+gets(username);
+```
+
+La saisie du mot de passe est commentée. La seule lecture active passe donc par `gets(username)`, qui lit jusqu’au saut de ligne sans connaître la taille du tableau. Avec une chaîne C, les 100 octets doivent contenir à la fois le texte et son octet nul final.
 
 Une entrée trop longue peut donc écrire au-delà de `username` et corrompre l’état de la pile. Ici, cette corruption a un impact sur la logique de connexion, qui compare encore les deux chaînes avec `strcmp`. Autre défaut dans le même code, le mot de passe attendu est inscrit en clair dans le programme.
 
