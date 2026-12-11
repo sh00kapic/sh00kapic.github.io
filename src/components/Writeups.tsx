@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { posts } from '../writeups/posts.ts'
-import Section from './Section.tsx'
 import { useContent, useLocale } from './useContent.ts'
 
 const WriteupMarkdown = lazy(() => import('./WriteupMarkdown.tsx'))
@@ -8,16 +7,24 @@ const WriteupMarkdown = lazy(() => import('./WriteupMarkdown.tsx'))
 export default function Writeups() {
   const { headings, writeups } = useContent()
   const locale = useLocale()
+  const disclosure = useRef<HTMLDetailsElement>(null)
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => new Set())
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
 
   useEffect(() => {
     const openFromHash = () => {
       const id = window.location.hash.slice(1)
+      const section = disclosure.current
+      if (!section) return
+      if (id === section.id) {
+        section.open = true
+        return
+      }
       if (!id.startsWith('writeup-')) return
       const article = document.getElementById(id)
-      if (!(article instanceof HTMLDetailsElement)) return
+      if (!(article instanceof HTMLDetailsElement) || !section.contains(article)) return
 
+      section.open = true
       article.open = true
       article.scrollIntoView()
     }
@@ -28,11 +35,17 @@ export default function Writeups() {
   }, [])
 
   return (
-    <Section id="writeups" label={headings.writeups.label} title={headings.writeups.title}>
+    <details id="writeups" className="section" ref={disclosure}>
+      <summary className="writeups-summary">
+        <h2 className="section-title">
+          <span className="section-label" aria-hidden="true">{headings.writeups.label}</span>
+          <span className="writeups-title">{headings.writeups.title}</span>
+        </h2>
+      </summary>
       {posts.length === 0 ? (
         <p className="writeups-empty">{writeups.empty}</p>
       ) : (
-        <ul role="list">
+        <ul className="writeups-list" role="list">
           {posts.map((post) => (
             <li key={post.id}>
               <details
@@ -63,6 +76,6 @@ export default function Writeups() {
           ))}
         </ul>
       )}
-    </Section>
+    </details>
   )
 }
