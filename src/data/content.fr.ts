@@ -113,7 +113,7 @@ const fr: Content = {
       description: `Un éditeur de PDF qui fonctionne entièrement dans le navigateur. Ouvrez un document, modifiez-le et annotez-le, puis déportez l’étape de signature sur un téléphone en scannant un QR code — les deux appareils s’appairent en pair-à-pair, si bien que le fichier ne quitte jamais le navigateur où il a été ouvert.`,
       tech: ['Next.js 16', 'React 19', 'TypeScript', 'pdf-lib', 'PDF.js', 'PeerJS'],
       links: [
-        { label: 'Ouvrir l’application', url: 'https://sh00kapic.github.io/MyEditor/' },
+        { label: 'Ouvrir l’application', url: 'https://cedricroulof.com/MyEditor/' },
         { label: 'Code source', url: 'https://github.com/sh00kapic/MyEditor' },
       ],
     },

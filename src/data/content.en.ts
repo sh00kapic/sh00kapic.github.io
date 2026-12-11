@@ -113,7 +113,7 @@ const en: Content = {
       description: `A PDF editor that runs entirely in the browser. Open a document, edit and annotate it, then hand the signature step off to a phone by scanning a QR code — the two devices pair peer-to-peer, so the file never leaves the browser it was opened in.`,
       tech: ['Next.js 16', 'React 19', 'TypeScript', 'pdf-lib', 'PDF.js', 'PeerJS'],
       links: [
-        { label: 'Open the app', url: 'https://sh00kapic.github.io/MyEditor/' },
+        { label: 'Open the app', url: 'https://cedricroulof.com/MyEditor/' },
         { label: 'Source', url: 'https://github.com/sh00kapic/MyEditor' },
       ],
     },
