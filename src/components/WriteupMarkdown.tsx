@@ -7,7 +7,7 @@ export default function WriteupMarkdown({ id, children }: { id: string; children
       skipHtml
       remarkPlugins={[remarkGfm]}
       remarkRehypeOptions={{ clobberPrefix: `${id}-` }}
-      components={{ h1: 'h4', h2: 'h4', h3: 'h5', h4: 'h6', h5: 'h6' }}
+      components={{ pre: ({ children }) => <pre tabIndex={0}>{children}</pre>, h1: 'h4', h2: 'h4', h3: 'h5', h4: 'h6', h5: 'h6' }}
     >
       {children}
     </Markdown>

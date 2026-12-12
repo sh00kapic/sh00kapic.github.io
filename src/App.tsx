@@ -1,43 +1,40 @@
-import About from './components/About.tsx'
-import Experience from './components/Experience.tsx'
-import FeaturedWork from './components/FeaturedWork.tsx'
-import Footer from './components/Footer.tsx'
-import Hero from './components/Hero.tsx'
-import Marquee from './components/Marquee.tsx'
-import Nav from './components/Nav.tsx'
-import ProjectGrid from './components/ProjectGrid.tsx'
-import ScrollProgress from './components/ScrollProgress.tsx'
-import Security from './components/Security.tsx'
-import Stack from './components/Stack.tsx'
-import Writeups from './components/Writeups.tsx'
-import { useContent } from './components/useContent.ts'
+import { useEffect } from 'react'
+import About from './components/About'
+import Experience from './components/Experience'
+import FeaturedWork from './components/FeaturedWork'
+import Footer from './components/Footer'
+import Hero from './components/Hero'
+import Nav from './components/Nav'
+import Writeups from './components/Writeups'
+import { useContent } from './components/useContent'
 
 export default function App() {
-  const { ui } = useContent()
-
-  return (
-    <>
-      <a className="skip-link" href="#work">
-        {ui.skipToWork}
-      </a>
-      <ScrollProgress />
-      <Nav />
-      <main>
-        <div className="shell">
-          <Hero />
-        </div>
-        <Marquee />
-        <div className="shell">
-          <FeaturedWork />
-          <ProjectGrid />
-          <Experience />
-          <Stack />
-          <Security />
-          <Writeups />
-          <About />
-          <Footer />
-        </div>
-      </main>
-    </>
-  )
+  const { ui, profile } = useContent()
+  useEffect(() => {
+    document.title = profile.name + ' — ' + profile.role
+  }, [profile])
+  useEffect(() => {
+    function followAnchor() {
+      const id = window.location.hash.slice(1)
+      if (!id || id.startsWith('writeup-')) return
+      const target = document.getElementById(id)
+      if (target instanceof HTMLDetailsElement) target.open = true
+      if (target && target.getBoundingClientRect().top > window.innerHeight) target.scrollIntoView()
+    }
+    followAnchor()
+    window.addEventListener('hashchange', followAnchor)
+    return () => window.removeEventListener('hashchange', followAnchor)
+  }, [])
+  return <>
+    <a className="skip-link" href="#work">{ui.skipToWork}</a>
+    <Nav />
+    <main className="shell">
+      <Hero />
+      <FeaturedWork />
+      <Experience />
+      <About />
+      <Writeups />
+    </main>
+    <Footer />
+  </>
 }

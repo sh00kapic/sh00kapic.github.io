@@ -2,168 +2,230 @@ import type { Content } from './types.ts'
 
 const fr: Content = {
   profile: {
-    name: 'Cédric Roulof',
-    role: 'Ingénieur logiciel',
-    note: 'développement fullstack & systèmes',
-    location: 'Paris, France — originaire de La Réunion',
-    availability: 'Ouvert aux opportunités en France ou en télétravail',
-    email: 'pro@cedricroulof.com',
-    github: 'https://github.com/Shookapic',
-    githubLabel: 'github.com/shookapic',
-    lede: `Développeur fullstack et systèmes, un an d'expérience en production dans l'e-commerce, le secteur public et l'entreprise. Je livre des applications web et des API REST, et je construis de l'outillage développeur sur LLVM/Clang. Français natif, anglais professionnel.`,
+    name: "Cédric Roulof",
+    role: "Ingénieur logiciel",
+    location: "Paris, France",
+    availability: "Disponible",
+    email: "pro@cedricroulof.com",
+    github: "https://github.com/sh00kapic",
+    linkedin: "https://www.linkedin.com/in/c%C3%A9dric-roulof-494026258/",
+    lede: "Je crée des applications web full stack et des outils de développement, dont un analyseur statique pour le C et le C++.",
+    islandAlt: "Les palmiers et les sommets volcaniques de La Réunion, mon île natale."
   },
-
   ui: {
-    seeWork: 'Voir les projets',
-    downloadCv: 'Télécharger mon CV',
-    copy: 'Copier',
-    copied: 'Copié',
-    cvLabel: 'CV',
-    restOnGithub: 'Le reste est sur',
-    skipToWork: 'Aller aux projets',
-    sections: 'Sections',
-    themeToLight: 'Passer au thème clair',
-    themeToDark: 'Passer au thème sombre',
-    language: 'Langue',
+    seeWork: "Mes projets",
+    downloadCv: "Télécharger le CV",
+    copy: "Copier l’adresse e-mail",
+    copied: "Copié",
+    skipToWork: "Aller aux projets",
+    sections: "Navigation",
+    themeToLight: "Activer le thème clair",
+    themeToDark: "Activer le thème sombre",
+    language: "Langue",
+    contact: "Me contacter",
+    close: "Fermer",
+    all: "Tous les projets",
+    viewAll: "Tous les projets",
+    back: "Retour",
+    top: "Haut de page",
+    projectTitle: "Projets choisis",
+    experience: "Expérience",
+    about: "À propos",
+    stack: "Compétences techniques",
+    security: "Cybersécurité"
   },
-
-  statusLabels: {
-    flagship: 'principal',
-    shipping: 'en cours',
-    live: 'en ligne',
-    archived: 'archivé',
-  },
-
-  stats: [
-    { value: '3', label: 'postes fullstack livrés' },
-    { value: '24', label: 'dépôts dans l’organisation CoreTrace' },
-    { value: '1er', label: 'hackathon Innov4Safe, 2024' },
-    { value: '3.9', label: 'moyenne en échange en Corée' },
-  ],
-
-  marquee: [
-    'LLVM / Clang',
-    'Analyse statique',
-    'SARIF',
-    'API REST',
-    'React',
-    'Node.js',
-    'Python',
-    'C++20',
-    'LLM locaux',
-    'AWS',
-    'Tests d’intrusion',
-  ],
-
   nav: [
-    { id: 'work', label: 'Projets' },
-    { id: 'experience', label: 'Expérience' },
-    { id: 'stack', label: 'Stack' },
-    { id: 'security', label: 'Sécurité' },
-    { id: 'writeups', label: 'Write-ups CTF' },
-    { id: 'about', label: 'À propos' },
-    { id: 'contact', label: 'Contact' },
+    {
+      id: "work",
+      label: "Projets"
+    },
+    {
+      id: "experience",
+      label: "Expérience"
+    },
+    {
+      id: "about",
+      label: "À propos"
+    },
+    {
+      id: "writeups",
+      label: "Articles"
+    }
   ],
-
   headings: {
-    work: { label: 'Projets choisis', title: 'Quatre projets qui méritent une lecture' },
-    elsewhere: { label: 'Ailleurs', title: 'Ce que j’ai construit à côté' },
-    experience: { label: 'Expérience', title: 'Un an à livrer en production' },
-    stack: { label: 'Stack', title: 'Ce que j’utilise au quotidien' },
-    security: { label: 'Sécurité', title: 'Le versant sécurité offensive' },
-    writeups: { label: 'Capture the Flag', title: 'Write-ups CTF' },
-    about: { label: 'À propos', title: 'D’où tout cela vient' },
-    contact: { label: 'Contact', title: 'Dites-moi ce que vous construisez.' },
+    writeups: {
+      label: "CTF",
+      title: "Articles CTF"
+    }
   },
-
   writeups: {
-    empty: 'Aucun write-up publié pour le moment.',
-    permalink: 'Lien permanent',
-    loading: 'Chargement du write-up…',
+    empty: "Aucun article publié.",
+    permalink: "Lien permanent",
+    loading: "Chargement de l’article…"
   },
-
-  featured: [
+  projects: [
     {
-      name: 'CoreTrace',
-      status: 'flagship',
-      meta: 'Plateforme d’analyse · 2025–aujourd’hui · Apache-2.0',
-      description: `Un outil d’analyse statique C et C++ libre et open source, bâti sur LLVM/Clang 20, avec une sortie SARIF pour que les résultats arrivent directement dans les IDE et les portes qualité de CI. Un orchestrateur en ligne de commande pilote la couche compilateur et un ensemble d’analyseurs spécialisés — pile, concurrence, mémoire, instrumentation à l’exécution — capables de raisonner entre unités de traduction quand le contexte projet est nécessaire. Je le co-construis dans une équipe de quatre et je suis responsable de l’interface graphique. Il suscite déjà l’intérêt de contacts industriels dans des secteurs soumis à certification : embarqué, aéronautique, défense.`,
-      tech: ['C++20', 'LLVM/Clang 20', 'CMake', 'Python', 'SARIF'],
-      links: [
-        { label: 'L’organisation', url: 'https://github.com/CoreTrace' },
-        { label: 'Orchestrateur', url: 'https://github.com/CoreTrace/coretrace' },
-        { label: 'Couche compilateur', url: 'https://github.com/CoreTrace/coretrace-compiler' },
+      name: "CoreTrace",
+      image: "coretrace",
+      meta: "Open source · Équipe de quatre",
+      caption: "Analyse statique de projets C et C++ avec LLVM et Clang.",
+      description: "En C++, un même problème peut concerner plusieurs fichiers. Dans notre équipe de quatre, je suis responsable de l’interface qui aide les développeurs à interpréter les résultats. CoreTrace combine plusieurs analyseurs et exporte leurs diagnostics au format SARIF, pour les consulter dans un éditeur ou lors de l’intégration continue.",
+      tech: [
+        "C++20",
+        "LLVM/Clang 20",
+        "CMake",
+        "Python",
+        "SARIF"
       ],
-    },
-    {
-      name: 'Ace',
-      status: 'shipping',
-      meta: 'Application de bureau · v0.1.11',
-      description: `Une surcouche de discussion pour Claude et ChatGPT, pensée pour la confidentialité. L’authentification OAuth native vous connecte avec vos propres comptes — sans clé d’API, sans serveur tiers — puis ajoute les réponses en flux, les pièces jointes, la dictée vocale via Whisper et votre véritable historique de conversations chez les deux fournisseurs. L’application se masque des captures d’écran, vit dans la zone de notification derrière un raccourci global et livre des mises à jour automatiques signées.`,
-      tech: ['Rust', 'Tauri v2', 'React', 'TypeScript'],
       links: [
-        { label: 'Code source', url: 'https://github.com/shookapic/Ace' },
-        { label: 'Versions', url: 'https://github.com/shookapic/Ace/releases' },
-      ],
+        {
+          url: "https://github.com/CoreTrace/coretrace",
+          label: "Code source"
+        },
+        {
+          url: "https://github.com/CoreTrace",
+          label: "Organisation"
+        }
+      ]
     },
     {
-      name: 'MyEditor',
-      status: 'live',
-      meta: 'Application web · en ligne',
-      description: `Un éditeur de PDF qui fonctionne entièrement dans le navigateur. Ouvrez un document, modifiez-le et annotez-le, puis déportez l’étape de signature sur un téléphone en scannant un QR code — les deux appareils s’appairent en pair-à-pair, si bien que le fichier ne quitte jamais le navigateur où il a été ouvert.`,
-      tech: ['Next.js 16', 'React 19', 'TypeScript', 'pdf-lib', 'PDF.js', 'PeerJS'],
+      name: "Ace",
+      image: "ace",
+      meta: "Application de bureau",
+      caption: "Une interface de bureau pour discuter avec Claude et ChatGPT.",
+      description: "J’ai créé une interface qui s’ouvre avec un raccourci clavier et rassemble les deux historiques de conversation. Elle prend en charge la dictée avec Whisper, les pièces jointes et les réponses en temps réel.",
+      tech: [
+        "Rust",
+        "Tauri v2",
+        "React",
+        "TypeScript"
+      ],
       links: [
-        { label: 'Ouvrir l’application', url: 'https://cedricroulof.com/MyEditor/' },
-        { label: 'Code source', url: 'https://github.com/sh00kapic/MyEditor' },
+        {
+          url: "https://github.com/sh00kapic/Ace",
+          label: "Code source"
+        },
+        {
+          url: "https://github.com/sh00kapic/Ace/releases",
+          label: "Versions"
+        }
+      ]
+    },
+    {
+      name: "MyEditor",
+      image: "myeditor",
+      meta: "Application web",
+      caption: "Un éditeur de PDF en ligne pour signer avec son téléphone.",
+      description: "Il est difficile de signer à la souris. J’ai créé un éditeur de PDF qui associe le navigateur à un téléphone via un QR code. On signe sur l’écran tactile et la signature est transférée directement sur le document. Le PDF reste sur l’ordinateur.",
+      tech: [
+        "Next.js",
+        "TypeScript",
+        "PDF.js",
+        "pdf-lib",
+        "PeerJS"
       ],
+      links: [
+        {
+          label: "Ouvrir l’application",
+          url: "https://cedricroulof.com/MyEditor/"
+        }
+      ]
     },
     {
-      name: 'ASCII_Art',
-      status: 'archived',
-      meta: 'Deux moteurs de rendu en C++',
-      description: `Des pixels en entrée, des caractères en sortie. vid2ascii transcode un mp4 en images ASCII ; irl2ascii fait la même chose en direct depuis une webcam, dans le terminal, et vite.`,
-      tech: ['C++', 'OpenCV', 'CMake'],
-      links: [{ label: 'Code source', url: 'https://github.com/shookapic/ASCII_Art' }],
+      name: "ASCII_Art",
+      description: "Deux moteurs C++ transforment des vidéos ou le flux d’une webcam en art ASCII dans le terminal.",
+      tech: [
+        "C++",
+        "OpenCV",
+        "CMake"
+      ],
+      links: [
+        {
+          url: "https://github.com/sh00kapic/ASCII_Art",
+          label: "Code source"
+        }
+      ]
     },
-  ],
-
-  sideProjects: [
     {
-      name: 'StreaMe',
+      name: "StreaMe",
       description: "Recopie d'écran iPhone vers Windows à très faible latence — décodage matériel, rendu GPU zéro-copie, 1080p60 sous 100 ms en LAN.",
-      tech: ['C++20', 'Direct3D 11', 'Media Foundation', 'React'],
-      url: 'https://github.com/Shookapic/StreaMe',
+      tech: [
+        "C++20",
+        "Direct3D 11",
+        "Media Foundation",
+        "React"
+      ],
+      links: []
     },
     {
-      name: 'TinyVM',
+      name: "TinyVM",
       description: "Une machine virtuelle 64 bits écrite de zéro — jeu d'instructions maison, assembleur et interpréteur de bytecode.",
-      tech: ['C++', "Conception d'ISA", 'Bytecode'],
-      url: 'https://github.com/Shookapic/TinyVM',
+      tech: [
+        "C++",
+        "Conception d'ISA",
+        "Bytecode"
+      ],
+      links: [
+        {
+          url: "https://github.com/sh00kapic/TinyVM",
+          label: "Code source"
+        }
+      ]
     },
     {
-      name: 'Flowfy',
-      description: 'Une alternative à Zapier : connecter des services et automatiser les workflows entre eux.',
-      tech: ['Node', 'React'],
-      url: 'https://github.com/Shookapic/Flowfy',
+      name: "Flowfy",
+      description: "Une alternative à Zapier : connecter des services et automatiser les workflows entre eux.",
+      tech: [
+        "Node",
+        "React"
+      ],
+      links: [
+        {
+          url: "https://github.com/sh00kapic/Flowfy",
+          label: "Code source"
+        }
+      ]
     },
     {
-      name: 'TheBrickler',
-      description: 'Un jeu idle multiplateforme livré en navigateur, desktop et mobile depuis une seule base de code.',
-      tech: ['TypeScript', 'React', 'Phaser 3', 'Electron', 'Capacitor'],
-      url: 'https://github.com/Shookapic/TheBrickler',
+      name: "TheBrickler",
+      description: "Un jeu idle multiplateforme livré en navigateur, desktop et mobile depuis une seule base de code.",
+      tech: [
+        "TypeScript",
+        "React",
+        "Phaser 3",
+        "Electron",
+        "Capacitor"
+      ],
+      links: []
     },
     {
-      name: 'Minishell',
-      description: 'Un shell UNIX écrit en C — parsing, pipes, redirections, gestion des jobs, sans bibliothèque.',
-      tech: ['C', 'POSIX'],
-      url: 'https://github.com/Shookapic/Minishell',
+      name: "Minishell",
+      description: "Un shell UNIX écrit en C — parsing, pipes, redirections, gestion des jobs, sans bibliothèque.",
+      tech: [
+        "C",
+        "POSIX"
+      ],
+      links: [
+        {
+          url: "https://github.com/sh00kapic/Minishell",
+          label: "Code source"
+        }
+      ]
     },
     {
-      name: 'MyHunter',
-      description: 'Duck Hunt reconstruit de zéro en C avec CSFML, en une semaine.',
-      tech: ['C', 'CSFML'],
-      url: 'https://github.com/Shookapic/MyHunter',
-    },
+      name: "MyHunter",
+      description: "Duck Hunt reconstruit de zéro en C avec CSFML, en une semaine.",
+      tech: [
+        "C",
+        "CSFML"
+      ],
+      links: [
+        {
+          url: "https://github.com/sh00kapic/MyHunter",
+          label: "Code source"
+        }
+      ]
+    }
   ],
 
   experience: [
@@ -214,36 +276,22 @@ const fr: Content = {
     { group: 'Jeux vidéo', items: ['Unreal Engine 5', 'Unity', 'Three.js'] },
   ],
 
+  about: {
+    paragraphs: [
+      "Originaire de La Réunion, je vis à Paris où je termine mes études d’informatique à Epitech. J’ai aussi passé un semestre en Corée du Sud à étudier le développement de jeux vidéo.",
+      "J’ai commencé par les jeux et le terminal. Aujourd’hui, je consacre l’essentiel de mon temps à CoreTrace. Mon travail consiste à rendre les diagnostics du compilateur utiles aux développeurs."
+    ],
+    educationTitle: "Formation",
+    recognitionTitle: "Distinctions",
+    languagesValue: "Français natif · Anglais professionnel"
+  },
   security: {
-    lede: `La sécurité offensive, c’est là que j’ai commencé et là que je passe encore mes soirées. Je l’ai enseignée, je l’ai pratiquée en compétition, et je tiens le compte sur TryHackMe — un relevé public et vérifiable plutôt qu’une ligne sur un CV.`,
-    profileUrl: 'https://tryhackme.com/p/sh00kapic',
-    profileLabel: 'tryhackme.com/p/sh00kapic',
-    profileCta: 'Le profil complet est sur',
-    stats: [
-      { value: '0x9', label: 'rang TryHackMe', note: 'Mage' },
-      { value: 'Top 4%', label: 'classement mondial', note: 'rang n° 86 794' },
-      { value: '103', label: 'rooms terminées' },
-      { value: '14', label: 'badges obtenus' },
-    ],
-    hallTitle: 'Panthéon',
-    hall: [
-      {
-        title: '0x9 — Mage',
-        meta: 'TryHackMe · niveau 59',
-        detail: `Neuvième palier de la plateforme, dans les 4 % les mieux classés. 103 rooms terminées sur les parcours offensifs et défensifs, et 14 badges en chemin.`,
-        url: 'https://tryhackme.com/p/sh00kapic',
-      },
-      {
-        title: 'Chisel — top 10 des plus rapides',
-        meta: 'Epitech · 2025',
-        detail: `Un programme de sécurité offensive de trois semaines : trouver la vulnérabilité, l’exploiter, rédiger la remédiation. Terminé parmi les dix plus rapides de la promotion.`,
-      },
-      {
-        title: 'Cybersécurité, enseignée',
-        meta: 'Epitech · 2024',
-        detail: `Conception et animation du module d’introduction à la cybersécurité pour les première année — le moyen le plus rapide de savoir si l’on comprend vraiment une attaque.`,
-      },
-    ],
+    profileUrl: "https://tryhackme.com/p/sh00kapic",
+    detail: "En 2024, j’ai conçu et enseigné un module d’introduction à la cybersécurité aux étudiants de première année à Epitech."
+  },
+  contact: {
+    title: "Parlons-en",
+    note: "Je suis disponible pour un poste en France ou à distance."
   },
 
   education: [
@@ -265,21 +313,6 @@ const fr: Content = {
       label: 'Grand prix du hackathon Innov4Safe, Préfecture de La Réunion — un système intelligent qui remonte automatiquement les données de terrain pendant les épisodes cycloniques.',
     },
   ],
-
-  about: {
-    paragraphs: [
-      'J’ai commencé par les jeux et les terminaux, et j’ai fini sur les compilateurs. Le fil conducteur, c’est un goût pour les outils qui disent la vérité sur votre programme — un analyseur statique rapide, un diagnostic lisible, un build qui échoue pour une raison sur laquelle on peut agir.',
-      'Côté professionnel, j’ai livré trois produits fullstack : une application interne réécrite pour sortir de WinDev, une plateforme e-commerce sur AWS, et un LLM auto-hébergé avec les API REST pour l’atteindre. Le point commun : prendre ce qui fait déjà tourner une entreprise et le rendre plus rapide, moins cher, ou simplement maintenable.',
-      'Aujourd’hui l’essentiel de mon temps va à CoreTrace, où je suis responsable de l’interface graphique dans une équipe de quatre. Je termine un master à Epitech, installé à Paris après un semestre d’échange en Corée du Sud, et je suis ouvert aux opportunités en France comme en télétravail.',
-    ],
-    educationTitle: 'Formation',
-    recognitionTitle: 'Distinctions',
-    languagesLabel: 'Langues',
-    languagesValue: 'Français (natif), anglais (professionnel)',
-    basedLabel: 'Basé à',
-  },
-
-  contact: { title: 'Dites-moi ce que vous construisez.' },
 
   cvs: [
     { lang: 'EN', code: 'en', label: 'English', file: '/assets/CV_Cedric_Roulof_EN.pdf' },

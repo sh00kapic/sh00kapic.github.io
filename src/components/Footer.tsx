@@ -1,79 +1,43 @@
-import { useEffect, useRef, useState } from 'react'
-import { useMagnetic } from './hooks.ts'
-import SplitWords from './SplitWords.tsx'
-import { useContent } from './useContent.ts'
-import { useReveal } from './useReveal.ts'
+import { useEffect, useState } from 'react'
+import { Socials } from './Hero'
+import { Icon } from './Icon'
+import { useContent } from './useContent'
 
-function CopyEmail() {
-  const { profile, ui } = useContent()
+export default function Footer() {
+  const { ui, contact, profile, cvs } = useContent()
   const [copied, setCopied] = useState(false)
-  const timer = useRef(0)
-
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-
-  const copy = async () => {
+  useEffect(() => {
+    if (!copied) return
+    const id = setTimeout(() => setCopied(false), 2200)
+    return () => clearTimeout(id)
+  }, [copied])
+  async function copyEmail() {
     try {
       await navigator.clipboard.writeText(profile.email)
       setCopied(true)
-      window.clearTimeout(timer.current)
-      timer.current = window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      // Clipboard can be blocked by permissions; the address is on screen anyway.
+      window.prompt(ui.copy, profile.email)
     }
   }
-
-  return (
-    <button type="button" className={`copy${copied ? ' is-copied' : ''}`} onClick={copy}>
-      {copied ? ui.copied : ui.copy}
-    </button>
-  )
-}
-
-export default function Footer() {
-  const { profile, cvs, ui, headings, contact } = useContent()
-  const ref = useReveal<HTMLElement>()
-  const email = useMagnetic<HTMLAnchorElement>(0.12)
-
-  return (
-    <footer className="section contact reveal" id="contact" ref={ref}>
-      <span className="section-label">{headings.contact.label}</span>
-
-      <p className="availability">
-        <span className="live-dot" aria-hidden="true" />
-        {profile.availability}
-      </p>
-
-      <h2 className="contact-title">
-        <SplitWords key={contact.title} text={contact.title} step={70} />
-      </h2>
-
-      <div className="contact-email-row">
-        <a className="contact-email" href={`mailto:${profile.email}`} ref={email}>
-          {profile.email}
-        </a>
-        <CopyEmail />
+  return <footer className="shell" id="contact">
+    <div className="contact">
+      <div>
+        <h2>{contact.title}<span>.</span></h2>
+        <p>{contact.note}</p>
       </div>
-
-      <div className="contact-cvs">
-        <span className="contact-cvs-label">{ui.cvLabel}</span>
-        <ul>
-          {cvs.map((cv) => (
-            <li key={cv.lang}>
-              <a href={cv.file} download hrefLang={cv.code}>
-                {cv.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div className="email">
+        <a href={'mailto:' + profile.email}>{profile.email}</a>
+        <button onClick={copyEmail} className="icon-btn" aria-label={ui.copy} title={ui.copy}>
+          <Icon name={copied ? 'check' : 'copy'} />
+          <span role="status">{copied && ui.copied}</span>
+        </button>
       </div>
-
-      <div className="contact-foot">
-        <a href={profile.github} target="_blank" rel="noreferrer">
-          {profile.githubLabel}
-        </a>
-        <span>{profile.location}</span>
-        <span>© {new Date().getFullYear()} Cédric Roulof</span>
-      </div>
-    </footer>
-  )
+    </div>
+    <div className="footline">
+      <small>© {new Date().getFullYear()} {profile.name}</small>
+      <Socials />
+      {cvs.map(cv => <a className="text-link" key={cv.code} href={cv.file} download>CV {cv.lang}<Icon name="download" size={15} /></a>)}
+      <a className="text-link" href="#top">{ui.top}<Icon name="up" size={15} /></a>
+    </div>
+  </footer>
 }
